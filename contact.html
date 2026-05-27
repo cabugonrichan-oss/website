@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources & Inquiries | Nursing Career</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Nurse<span>Path</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">The Path</a></li>
+            <li><a href="contact.html" class="active">Resources</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+       <section class="form-section">
+            <h2>Have Questions About Nursing?</h2>
+            <p>Fill out the form below, and our student career ambassadors will get back to you!</p>
+            
+            <div id="success-alert" class="success-box" style="display: none;">
+                <h3>🎉 Inquiry Submitted Successfully!</h3>
+                <p>Thank you, <span id="user-name">Student</span>! Our Nursing Career Ambassadors have received your message and will review it shortly.</p>
+            </div>
+            
+            <form id="inquiry-form" action="#" method="POST" class="career-form">
+                <div class="form-group">
+                    <label for="student-name">Full Name:</label>
+                    <input type="text" id="student-name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-email">Email Address:</label>
+                    <input type="email" id="student-email" name="email" placeholder="username@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-age">Age:</label>
+                    <input type="number" id="student-age" name="age" min="15" max="30" placeholder="Your age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">What would you like to know?</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Ask us about nursing school, boards, or specializations..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </form>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="references-section">
+            <h2>References & Cited Sources</h2>
+            <p>Our content is compiled from highly reputable professional medical and academic organizations:</p>
+            <ul class="citation-list">
+                <li><strong>World Health Organization (WHO):</strong> Global Strategic Directions for Nursing and Midwifery. <a href="https://www.who.int" target="_blank">visit website</a></li>
+                <li><strong>International Council of Nurses (ICN):</strong> Nursing Definitions and Standards of Practice. <a href="https://www.icn.ch" target="_blank">visit website</a></li>
+                <li><strong>Department of Health (DOH):</strong> National Health Human Resource Master Plan guidelines.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Medical Career Ambassadors | STM 018 Project</p>
+    </footer>
+<script>
+        document.getElementById('inquiry-form').addEventListener('submit', function(event) {
+           
+            event.preventDefault();
+
+            
+            const nameInput = document.getElementById('student-name').value;
+            document.getElementById('user-name').innerText = nameInput;
+
+            
+            document.getElementById('inquiry-form').style.display = 'none';
+            
+            const alertBox = document.getElementById('success-alert');
+            alertBox.style.display = 'block';
+            alertBox.style.animation = 'fadeIn 0.5s ease-in-out';
+        });
+    </script>
+</body>
+</body>
+</html>
